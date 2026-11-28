@@ -5,8 +5,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/fedimintcard/fedimintcard.git",
-    "directory": "sdks/react-native"
+    "url": "git+https://github.com/fedimintcard/react-native-sdk.git"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -22,7 +21,7 @@
   },
   "devDependencies": {
     "typescript": "5.9.3",
-    "fedimintcard": "file:../typescript",
+    "fedimintcard": "0.1.0",
     "react-native-nfc-manager": "3.17.2",
     "react-native": "0.77.1",
     "@types/react": "18.3.18",

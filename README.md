@@ -6,7 +6,7 @@ Use a foreground NFC tap to read a Fedimint Card on iOS or Android.
 npm install fedimintcard fedimintcard-react-native react-native-nfc-manager@^3.17.2
 ```
 
-For local builds, install both SDK tarballs in the same command. Add the native NFC configuration below and rebuild the app on a phone with NFC.
+Add the native NFC configuration below and rebuild the app on a phone with NFC.
 
 ```ts
 import { cardReaderAvailable, withFedimintCard } from 'fedimintcard-react-native';
@@ -20,7 +20,7 @@ export async function readCard(signal: AbortSignal) {
 }
 ```
 
-The result contains `notesMsat` and `pendingChangeMsat` as separate `bigint` values. See the [reader methods](../typescript/README.md) for state, slots and certificates.
+The result contains `notesMsat` and `pendingChangeMsat` as separate `bigint` values. See the [reader methods](https://github.com/fedimintcard/typescript-sdk) for state, slots and certificates.
 
 Give the library exclusive access to the NFC manager during a tap. It opens one ISO-DEP session, runs the callback, and releases the session on return, cancellation or error. Abort the signal when leaving the scan screen. Await each command inside the callback. Android uses NFC-A and NFC-B reader modes and skips NDEF dispatch while scanning. For a custom foreground card operation, `withNfcTransport(async transceive => ..., options)` exposes that same scoped connection.
 
@@ -51,3 +51,9 @@ Changes to native permissions and entitlements require a fresh native build.
 ## Pairing a till
 
 The reader and NFC transport work independently of a network. To use the optional `TillClient` in React Native, load a complete WHATWG URL implementation before importing the SDK (for example, install `react-native-url-polyfill` and import `react-native-url-polyfill/auto` at the app entry point). Supply `TillOptions.fetch` backed by an HTTPS client configured to reject redirects **before following** them. Check this behavior on both phone platforms. The default React Native fetch cannot enforce that guarantee for paired requests.
+
+## Development
+
+From a fresh clone, run `npm ci` and `npm test`. This builds the distributable files and runs the tests.
+
+[npm package](https://www.npmjs.com/package/fedimintcard-react-native) · [Fedimint Card developer guide](https://fedimintcard.org/developers#sdks)
